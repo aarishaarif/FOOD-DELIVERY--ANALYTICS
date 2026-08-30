@@ -54,7 +54,7 @@ def ai_explanation(results):
     try:
         from groq import Groq
         prompt = f"""You are a food-delivery business analyst. Explain only these calculated results in exactly three concise plain-language paragraphs. Do not invent values or use bullets. Highest traffic condition: {results['traffic']} ({results['traffic_time']:.1f} min). Distance/time correlation: {results['correlation']:.2f}. Worst weather + traffic: {results['combo']} ({results['combo_time']:.1f} min)."""
-        response = Groq(api_key=key).chat.completions.create(model="llama-3.3-70b-versatile", messages=[{"role": "user", "content": prompt}], temperature=0.2)
+        response = Groq(api_key=key).chat.completions.create(model="openai/gpt-oss-120b", messages=[{"role": "user", "content": prompt}], temperature=0.2)
         return response.choices[0].message.content, None
     except Exception as exc:
         return None, f"AI explanation could not be generated: {exc}"

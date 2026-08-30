@@ -1,3 +1,2 @@
-echo ".env" >> .gitignore
-git add .gitignore.env
+.env
 __pycache__/
