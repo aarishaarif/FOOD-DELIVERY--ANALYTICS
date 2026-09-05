@@ -2,7 +2,7 @@
 
 An interactive Streamlit dashboard built from the analysis in [hackathon-project.ipynb](hackathon-project.ipynb). The project explores what affects food-delivery time, with a focus on road traffic, delivery distance, weather, and vehicle operations.
 
-It was created for the **Food Delivery Analytics Challenge (Hackathon Task A)** and uses Python/Pandas for all calculations. The optional AI feature only turns those calculated results into a business-friendly explanation.
+It was created for the **Food Delivery Analytics Challenge** and uses Python/Pandas for all calculations. The optional AI feature only turns those calculated results into a business-friendly explanation.
 
 ## Project files
 
