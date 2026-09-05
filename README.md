@@ -10,7 +10,6 @@ It was created for the **Food Delivery Analytics Challenge** and uses Python/Pan
 | --- | --- |
 | `app.py` | Streamlit dashboard application |
 | `hackathon-project.ipynb` | Original exploratory analysis notebook |
-| `Hackathon Task-A.docx.md` | Hackathon task brief |
 | `requirements.txt` | Python packages required to run the dashboard |
 | `food_delivery_dataset.csv` | Dataset file — add this locally or upload it in the app |
 
