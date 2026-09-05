@@ -106,17 +106,17 @@ with overview:
     st.caption("All metrics respond to sidebar filters; competition answers are calculated by Pandas, not hard-coded.")
 
 with quality:
-    st.subheader("A. Load & understand")
+    st.subheader("Load & understand")
     cols = st.columns(4)
     for card, label, value in zip(cols, ["Rows loaded", "Columns", "Missing values (raw)", "Duplicate rows"], [f"{report['original_rows']:,}", raw.shape[1], f"{report['missing_before']:,}", f"{report['duplicate_rows']:,}"]): card.metric(label, value)
     st.dataframe(pd.DataFrame({"Column": raw.columns, "Raw data type": raw.dtypes.astype(str).values, "Missing values": raw.isna().sum().values}), hide_index=True, use_container_width=True)
-    st.subheader("B. Cleaning decisions")
+    st.subheader("Cleaning decisions")
     st.write("Exact duplicates are removed. Text is trimmed and blank/text `NaN` values are treated as missing. Age, rating, and distance are converted to numeric values and their missing values use the median. Delivery-time text is converted to numeric minutes; records without a valid delivery time are excluded.")
     st.metric("Rows available after cleaning", f"{report['clean_rows']:,}")
     with st.expander("Preview cleaned data"): st.dataframe(data.head(20), hide_index=True, use_container_width=True)
 
 with questions:
-    st.subheader("D. Competition answers")
+    st.subheader("Competition answers")
     q1, q2, q3 = st.columns(3)
     q1.info(f"**Q1 — Traffic impact**\n\n**{results['traffic']}** has the highest average delivery time: **{results['traffic_time']:.1f} minutes**.")
     direction = "positive" if correlation >= 0 else "negative"
@@ -147,11 +147,11 @@ with visuals:
     st.plotly_chart(px.histogram(filtered, x=TARGET, nbins=20, title="Delivery-time distribution", color_discrete_sequence=["#f76c3f"], labels={TARGET: "Delivery time (minutes)"}), use_container_width=True)
 
 with insight_tab:
-    st.subheader("F. Business insights")
+    st.subheader("Business insights")
     st.write(f"1. **Manage {results['traffic']} traffic:** it produces the longest delivery time ({results['traffic_time']:.1f} minutes). Plan routes, capacity, and customer ETA updates around it.")
     st.write(f"2. **Build distance into delivery promises:** the {direction} distance/time correlation ({correlation:.2f}) means delivery range should inform estimates and delivery-fee policy.")
     st.write(f"3. **Flag high-risk conditions:** {results['combo']} averages {results['combo_time']:.1f} minutes. Dispatch should add buffer time and reinforce driver safety in this scenario.")
-    st.subheader("G. AI-powered explanation")
+    st.subheader("AI-powered explanation")
     st.caption("Only the pre-calculated Pandas results are sent to Groq; no API key is hard-coded.")
     if st.button("Generate AI business explanation", type="primary"):
         with st.spinner("Generating explanation..."): explanation, error = ai_explanation(results)
